@@ -197,7 +197,7 @@ public final class ModItems {
         }
         registerItem(registry, new ItemBlueberry());
         registerItem(registry, createFoodItem("blueberry_pie", 8, 0.3f, false, 16, false));
-        registerItem(registry, createGlowshroomItem("blue_glowshroom", () -> ModBlocks.small_blue_glowshroom));
+        registerItem(registry, createGlowshroomItem("blue_glowshroom", () -> ModBlocks.blue_glowshroom));
         registerItem(registry, createBasicItem("byg_logo", 1, null));
         registerItem(registry, createSoupItem("carrot_soup", 9));
         registerItem(registry, createGroundPlantItem("cattail", () -> windanesz.byg.registry.ModBlocks.cattails));
@@ -243,7 +243,7 @@ public final class ModItems {
             registerItem(registry, createFoodItem("green_apple", 6, 0.3f, false, 64, true));
             registerItem(registry, createFoodItem("green_apple_pie", 8, 0.3f, false, 16, false));
         }
-        registerItem(registry, createGlowshroomItem("green_glowshroom", () -> ModBlocks.small_green_glowshroom));
+        registerItem(registry, createGlowshroomItem("green_glowshroom", () -> ModBlocks.green_glowshroom));
         registerItem(registry, createDoorItem("hawthorn_door", () -> ModBlocks.hawthorn_door_bottom));
         registerItem(registry, createFoodItem("hawthorn_berries", 2, 0.3f, false, 64, false));
         registerItem(registry, createDoorItem("holly_door", () -> ModBlocks.holly_door_bottom));
@@ -278,7 +278,7 @@ public final class ModItems {
         registerItem(registry, createFoodItem("pumpkin_bread", 7, 0.3f, false, 64, false));
         registerItem(registry, createSoupItem("pumpkin_mash", 3));
         registerItem(registry, createBasicItem("purple_crystals"));
-        registerItem(registry, createGlowshroomItem("purple_glowshroom", () -> ModBlocks.small_purple_glowshroom));
+        registerItem(registry, createGlowshroomItem("purple_glowshroom", () -> ModBlocks.purple_glowshroom));
         registerItem(registry, createBasicItem("red_crystals"));
         registerItem(registry, createGroundPlantItem("reeds", () -> windanesz.byg.registry.ModBlocks.reed));
         registerItem(registry, createDoorItem("rowan_door", () -> ModBlocks.rowan_door_bottom));

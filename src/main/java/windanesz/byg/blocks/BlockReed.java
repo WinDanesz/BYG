@@ -107,14 +107,20 @@ public class BlockReed
 
     public void updateTick(World world, BlockPos pos, IBlockState state, Random random) {
         super.updateTick(world, pos, state, random);
-        
+
+        // Reading unloaded neighbor chunks would load them synchronously from disk
+        if (!world.isAreaLoaded(pos.add(-3, -3, -3), pos.add(3, 3, 3))) {
+            world.scheduleUpdate(pos, (Block) this, this.tickRate(world));
+            return;
+        }
+
         boolean foundWater = false;
-        
-        // Search a symmetric three-block radius for water.
+        BlockPos.MutableBlockPos checkPos = new BlockPos.MutableBlockPos();
+
         for (int dz = -3; dz <= 3; dz++) {
             for (int dy = -3; dy <= 3; dy++) {
                 for (int dx = -3; dx <= 3; dx++) {
-                    if (world.getBlockState(pos.add(dx, dy, dz)).getBlock() == Blocks.WATER) {
+                    if (world.getBlockState(checkPos.setPos(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz)).getBlock() == Blocks.WATER) {
                         foundWater = true;
                         break;
                     }

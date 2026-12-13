@@ -11,6 +11,10 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import windanesz.byg.BiomesYouGo;
+
 import java.lang.ref.WeakReference;
 import java.util.Random;
 
@@ -26,16 +30,16 @@ public final class BygTreePlacement {
     private static final int MAX_BLOCKED_SHARE = 4;
     private static final int MAX_ROCK_RISE = 8;
     private static final int ROCK_MARGIN = 2;
+    private static final Logger LOGGER = LogManager.getLogger(BiomesYouGo.MODID);
+
+    private static WeakReference<World> lastWorld = new WeakReference<>(null);
+    private static long lastChunk;
+    private static boolean lastResult;
+    private static boolean loggedListenerFailure;
 
     private BygTreePlacement() {
     }
                
-
-    // Mods such as Natura grow their own trees on the TREE event, so like the vanilla decorator it is fired once per
-    // populated chunk, for that chunk, and the answer is reused for every BYG tree in it.
-    private static WeakReference<World> lastWorld = new WeakReference<>(null);
-    private static long lastChunk;
-    private static boolean lastAllowed;
 
     /**
      * @param pos any position in the area being populated (chunk corner +8 to +23), e.g. the tree position
@@ -43,10 +47,21 @@ public final class BygTreePlacement {
      */
     public static boolean allowTrees(World world, Random random, BlockPos pos) {
         ChunkPos chunk = decoratedChunk(pos);
-        if (lastWorld.get() != world || lastChunk != ChunkPos.asLong(chunk.x, chunk.z)) {
-            remember(world, chunk, TerrainGen.decorate(world, random, chunk, DecorateBiomeEvent.Decorate.EventType.TREE));
+        if (world == lastWorld.get() && ChunkPos.asLong(chunk.x, chunk.z) == lastChunk) return lastResult;
+
+        // Listeners such as Natura generate their own trees on this event, so it must fire once per chunk like in vanilla
+        boolean result;
+        try {
+            result = TerrainGen.decorate(world, random, chunk, new BlockPos(chunk.x << 4, 0, chunk.z << 4), DecorateBiomeEvent.Decorate.EventType.TREE);
+        } catch (RuntimeException exception) {
+            if (!loggedListenerFailure) {
+                loggedListenerFailure = true;
+                LOGGER.error("A tree decoration listener failed while BYG placed trees, continuing without it", exception);
+            }
+            result = true;
         }
-        return lastAllowed;
+        remember(world, chunk, result);
+        return result;
     }
 
     // Also catches the vanilla decorator's own TREE event, so BYG trees in that chunk don't fire it a second time.
@@ -60,12 +75,12 @@ public final class BygTreePlacement {
     private static void remember(World world, ChunkPos chunk, boolean allowed) {
         lastWorld = new WeakReference<>(world);
         lastChunk = ChunkPos.asLong(chunk.x, chunk.z);
-        lastAllowed = allowed;
+        lastResult = allowed;
     }
 
     // Population fills the area offset by +8 blocks from the chunk corner.
     static ChunkPos decoratedChunk(BlockPos pos) {
-        return new ChunkPos((pos.getX() - 8) >> 4, (pos.getZ() - 8) >> 4);
+        return new ChunkPos(Math.floorDiv(pos.getX() - 8, 16), Math.floorDiv(pos.getZ() - 8, 16));
     }
 
     public static boolean hasRoom(World world, int trunkX, int trunkZ, int minX, int maxX, int minZ, int maxZ) {

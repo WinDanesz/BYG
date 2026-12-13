@@ -1,9 +1,0 @@
-{
-  "parent": "byg:medium_glowshroom",
-  "textures": {
-    "all": "byg:blocks/blue_glowshroom_block",
-    "particle": "byg:blocks/blue_glowshroom_block",
-    "purple_glowshroom_block": "byg:blocks/blue_glowshroom_block",
-    "glowshroom_stem": "byg:blocks/glowshroom_stem"
-  }
-}

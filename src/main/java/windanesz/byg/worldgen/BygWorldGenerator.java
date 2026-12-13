@@ -507,8 +507,8 @@ public final class BygWorldGenerator implements IWorldGenerator {
                 || !matchesBiome(world, chunkX, chunkZ, "byg:byg_enchanted_forest")) {
             return;
         }
-        Block[] mushrooms = {ModBlocks.small_blue_glowshroom, ModBlocks.small_green_glowshroom,
-                ModBlocks.small_purple_glowshroom};
+        Block[] mushrooms = {ModBlocks.blue_glowshroom, ModBlocks.green_glowshroom,
+                ModBlocks.purple_glowshroom};
         int attempts = Config.scaleClusterPlantAttempts(1);
         for (int i = 0; i < attempts; i++) {
             int x = centeredChunkCoordinate(random, chunkX);
